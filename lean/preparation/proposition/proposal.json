@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$A(x)=\\sum_{n\\ge 0}a(n)x^n=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{5n^2-1}{5n^2}\\,a(n)x^n\\right).$$",
+      "id": "generating-series",
+      "lean_fragment": "noncomputable def a397345Exponent (f : ℕ → ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n =>\n    if n = 0 then 0 else if n = 1 then 1 else\n      (((5 : ℤ) : ℚ) * (n : ℚ) ^ 2 - 1) * f n / (((5 : ℤ) : ℚ) * (n : ℚ) ^ 2)\n\n/-- A rational coefficient sequence satisfying the OEIS equation. -/\ndef IsA397345 (f : ℕ → ℚ) : Prop :=\n  PowerSeries.mk f = (PowerSeries.exp ℚ).subst (a397345Exponent f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the equation in $\\mathbb{Q}[[x]]$. The series inside the exponential has zero constant term, so the exponential is formal substitution into $\\sum_{j\\ge 0}x^j/j!$.",
+      "id": "formal-substitution",
+      "lean_fragment": "  PowerSeries.mk f = (PowerSeries.exp ℚ).subst (a397345Exponent f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target includes the existence and uniqueness of the defining rational coefficient sequence",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "  (∃! f : ℕ → ℚ, IsA397345 f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target includes the existence and uniqueness of the defining rational coefficient sequence and the integrality of its coefficients.",
+      "id": "integer-coefficients",
+      "lean_fragment": "    ∀ f : ℕ → ℚ, IsA397345 f →\n      ∃ a : ℕ → ℤ, (∀ n : ℕ, f n = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that for every nonnegative integer $n$,\n\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{N},\\ n+1=2^k.$$",
+      "id": "parity-equivalence",
+      "lean_fragment": "        ∀ n : ℕ, Odd (a n) ↔ ∃ k : ℕ, n + 1 = 2 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $n$ and $k$ range over $\\{0,1,2,\\ldots\\}$, including the case $a(0)=1$ and $2^0=1$.",
+      "id": "zero-index-and-exponent",
+      "lean_fragment": "    if n = 0 then 0 else if n = 1 then 1 else",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f02b4d66d2d1801479836cdc5d00a31fd2b3e5c6",
+  "reading": {
+    "en": {
+      "contribution": "The formal target gives the literal series equation over ℚ, requires a unique rational solution with integer coefficients, and states the exact parity equivalence at every natural index.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A397345. TrureTuring supplied the coefficient correspondence and parity proof in source_iff and parity_q5 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The problem asks which of the integer coefficients of a self-referential ordinary generating series with square-weight parameter 5 are odd.",
+      "statement": "Let $a(n)$ be the coefficients of the ordinary generating series of OEIS A397345 defined by\n\n$$A(x)=\\sum_{n\\ge 0}a(n)x^n=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{5n^2-1}{5n^2}\\,a(n)x^n\\right).$$\n\nPaul D. Hanna conjectured that for every nonnegative integer $n$,\n\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{N},\\ n+1=2^k.$$",
+      "title": "Hanna’s parity conjecture for OEIS A397345"
+    },
+    "zh": {
+      "contribution": "形式化在有理数系数的形式幂级数环中写出定义方程，要求有理系数列存在且唯一、各项均为整数，并陈述每个自然数下标处的奇偶性等价。",
+      "credit": "Paul D. Hanna 在 OEIS A397345 提出猜想。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中用 source_iff 识别系数列，并用 parity_q5 证明奇偶判据。",
+      "motivation": "平方权重参数为 5 的隐式普通生成级数给出一列整数。原题要精确判定其中哪些系数为奇数。",
+      "statement": "设 $a(n)$ 为 OEIS A397345 的普通生成级数系数，由下式定义。\n\n$$A(x)=\\sum_{n\\ge 0}a(n)x^n=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{5n^2-1}{5n^2}\\,a(n)x^n\\right).$$\n\nPaul D. Hanna 猜想，对每个非负整数 $n$ 都有\n\n$$a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{N},\\ n+1=2^k.$$",
+      "title": "Hanna 的 OEIS A397345 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121915-4316-HannaA397345SquareWeightParity",
+  "review_scope": {
+    "boundary_cases": "The source OFFSET starts at 0. The exponent has terms 0 and x in degrees zero and one. The solution has a(0) = a(1) = 1, and 2^0 = 1 gives the parity case at zero.",
+    "correspondence": {
+      "conclusion": "At every natural index n the integer coefficient is odd exactly when there exists a natural k with n + 1 = 2 ^ k.",
+      "correspondence": "The frozen target has the matching coefficients, formal series operation, existence and uniqueness, integer cast equality and both parity implications. The fixed source_iff identifies the source sequence at q = 5.",
+      "definitions": "PowerSeries.mk f gives the ordinary series. The exponent has coefficients 0 at degree 0, 1 at degree 1 and the rational square weight times f(n) from degree 2.",
+      "hypotheses": "The equation is interpreted over ℚ[[x]] using a zero-constant exponent. The rational solution is required to exist uniquely, and each solution must admit integer coefficients.",
+      "reviewer": "site-review-NmKSa-pPLM303tlnjl390_JT1dyJys0ujJ5dNeZZ8fQ",
+      "scope": "The target is the first COMMENTS item for A397345 at parameter 5. The normalized-limit observation has its own position in the second COMMENTS item.",
+      "source_statement": "OEIS A397345 NAME defines the generating identity, OFFSET starts at zero, and COMMENTS item 1 says the coefficient is odd iff the index plus one is a power of two."
+    },
+    "dependencies": "The frozen target imports Mathlib for parity, formal exponential and substitution. The proposed solution invokes source_iff and parity_q5 from the pinned TrureTuring module.",
+    "domains": "The series ring is ℚ[[x]], the defining coefficients initially have type ℕ → ℚ, the integer representatives have type ℕ → ℤ, and n and k are naturals.",
+    "nonvacuity": "The canonical cast of the fixed integer sequence a 5 satisfies the defining identity by source_iff. Each solution is identified with that same sequence coefficient by coefficient.",
+    "preparer": "site-publication-f02b4d66d2d1801479836cdc5d00a31fd2b3e5c6",
+    "reviewer": "site-review-NmKSa-pPLM303tlnjl390_JT1dyJys0ujJ5dNeZZ8fQ",
+    "source_sha256": "d27ae035a252a6b75da0ac6603974b18c5d697542086ca266cf4b3dfabc7d2f4",
+    "target_digest": "875906e53c1a7b9296075975538b5d74361e16b9a25f9c97a1bcdda5a7b02db3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A397345, first COMMENTS item, “Conjecture: a(n) is odd iff n+1 is a power of 2.” The defining identity is in the entry name, and OFFSET starts the indices at zero.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A397345. TrureTuring proves it in ParametricExponentialSquareCongruence.parity_q5 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The source_iff theorem in the same module identifies the normalized integer coefficients with the coefficients of Hanna’s literal formal exponential equation.",
+    "revision": "f02b4d66d2d1801479836cdc5d00a31fd2b3e5c6",
+    "sha256": "d27ae035a252a6b75da0ac6603974b18c5d697542086ca266cf4b3dfabc7d2f4"
+  },
+  "source_digest": "d27ae035a252a6b75da0ac6603974b18c5d697542086ca266cf4b3dfabc7d2f4",
+  "sources": {
+    "README.md": {
+      "sha256": "d27ae035a252a6b75da0ac6603974b18c5d697542086ca266cf4b3dfabc7d2f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Parity\nimport Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- The exponent in the defining ordinary generating series of OEIS A397345. -/\nnoncomputable def a397345Exponent (f : ℕ → ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n =>\n    if n = 0 then 0 else if n = 1 then 1 else\n      (((5 : ℤ) : ℚ) * (n : ℚ) ^ 2 - 1) * f n / (((5 : ℤ) : ℚ) * (n : ℚ) ^ 2)\n\n/-- A rational coefficient sequence satisfying the OEIS equation. -/\ndef IsA397345 (f : ℕ → ℚ) : Prop :=\n  PowerSeries.mk f = (PowerSeries.exp ℚ).subst (a397345Exponent f)\n\n/-- The first conjecture under COMMENTS in OEIS A397345. -/\ndef wishpool_target_prop : Prop :=\n  (∃! f : ℕ → ℚ, IsA397345 f) ∧\n    ∀ f : ℕ → ℚ, IsA397345 f →\n      ∃ a : ℕ → ℤ, (∀ n : ℕ, f n = (a n : ℚ)) ∧\n        ∀ n : ℕ, Odd (a n) ↔ ∃ k : ℕ, n + 1 = 2 ^ k\n",
+    "state": "preparing",
+    "target_digest": "875906e53c1a7b9296075975538b5d74361e16b9a25f9c97a1bcdda5a7b02db3"
+  },
+  "target_id": "proposition"
+}
