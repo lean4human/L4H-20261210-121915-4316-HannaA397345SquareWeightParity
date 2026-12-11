@@ -24,6 +24,30 @@
           "value": "该猜想精确刻画了一个由隐式方程定义的普通生成级数的奇数系数。这些系数恰出现在比二的幂小一的下标处。"
         }
       },
+      "review": {
+        "boundary_cases": "The source OFFSET starts at 0. The exponent has terms 0 and x in degrees zero and one. The solution has a(0) = a(1) = 1, and 2^0 = 1 gives the parity case at zero.",
+        "correspondence": {
+          "conclusion": "At every natural index n the integer coefficient is odd exactly when there exists a natural k with n + 1 = 2 ^ k.",
+          "correspondence": "The frozen target has the matching coefficients, formal series operation, existence and uniqueness, integer cast equality and both parity implications. The fixed source_iff identifies the source sequence at q = 5.",
+          "definitions": "PowerSeries.mk f gives the ordinary series. The exponent has coefficients 0 at degree 0, 1 at degree 1 and the rational square weight times f(n) from degree 2.",
+          "hypotheses": "The equation is interpreted over ℚ[[x]] using a zero-constant exponent. The rational solution is required to exist uniquely, and each solution must admit integer coefficients.",
+          "reviewer": "site-review-NmKSa-pPLM303tlnjl390_JT1dyJys0ujJ5dNeZZ8fQ",
+          "scope": "The target is the first COMMENTS item for A397345 at parameter 5. The normalized-limit observation has its own position in the second COMMENTS item.",
+          "source_statement": "OEIS A397345 NAME defines the generating identity, OFFSET starts at zero, and COMMENTS item 1 says the coefficient is odd iff the index plus one is a power of two."
+        },
+        "dependencies": "The frozen target imports Mathlib for parity, formal exponential and substitution. The proposed solution invokes source_iff and parity_q5 from the pinned TrureTuring module.",
+        "domains": "The series ring is ℚ[[x]], the defining coefficients initially have type ℕ → ℚ, the integer representatives have type ℕ → ℤ, and n and k are naturals.",
+        "evidence": {
+          "audit_sha256": "3df195d63cdf4d644e22be69345dce68af9dfb89bae3ca6985ce2cc1d87f6067",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db57272df290e87c1c4794153beb6a8b1432e8a976e85497bb18ce204f5edf5f"
+        },
+        "nonvacuity": "The canonical cast of the fixed integer sequence a 5 satisfies the defining identity by source_iff. Each solution is identified with that same sequence coefficient by coefficient.",
+        "preparer": "site-publication-f02b4d66d2d1801479836cdc5d00a31fd2b3e5c6",
+        "reviewer": "site-review-NmKSa-pPLM303tlnjl390_JT1dyJys0ujJ5dNeZZ8fQ",
+        "source_sha256": "d27ae035a252a6b75da0ac6603974b18c5d697542086ca266cf4b3dfabc7d2f4",
+        "target_digest": "875906e53c1a7b9296075975538b5d74361e16b9a25f9c97a1bcdda5a7b02db3"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "f02b4d66d2d1801479836cdc5d00a31fd2b3e5c6",
         "sha256": "d27ae035a252a6b75da0ac6603974b18c5d697542086ca266cf4b3dfabc7d2f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "875906e53c1a7b9296075975538b5d74361e16b9a25f9c97a1bcdda5a7b02db3"
     }
   }

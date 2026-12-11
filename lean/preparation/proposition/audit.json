@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponent coefficient is zero at degree zero and one at degree one. The fraction is used beginning at degree two, as in OEIS NAME and EXAMPLE.",
+      "clause": "generating-series",
+      "conclusion": "IsA397345 f equates the entire ordinary series with the exponential of the specified exponent. Fraction placement and both summation bounds agree with the source.",
+      "definitions": "OEIS NAME gives x plus the tail with weight (5n²−1)/(5n²). The Lean coefficient formula multiplies the same rational weight by f(n), and PowerSeries.mk f gives the ordinary series.",
+      "dependencies": "PowerSeries.mk, PowerSeries.exp and PowerSeries.subst express the formal identity over ℚ. The fixed exponent definition has the same coefficient body at q = 5.",
+      "hypotheses": "The coefficient ring is ℚ. In the tail n is at least two, so the rational denominator 5n² is nonzero and the division has its usual meaning.",
+      "nonvacuity": "The cast of the upstream integer sequence a 5 satisfies the equation by the reverse direction of source_iff at q = 5. This supplies a rational model.",
+      "quantifiers": "The equation is stated for a candidate function f on all natural indices. PowerSeries.mk stores a coefficient at every degree, beginning at zero.",
+      "scope_and_credit": "Paul D. Hanna is the OEIS entry author. The NAME equation and the EXAMPLE expansion define the sequence whose parity is the first COMMENTS item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the exponent has constant coefficient zero, formal substitution gives constant coefficient one. Its linear coefficient is one from the degree one branch.",
+      "clause": "formal-substitution",
+      "conclusion": "IsA397345 uses equality with the substituted formal series, matching the README account of composition and the exponential notation in OEIS NAME.",
+      "definitions": "PowerSeries.exp ℚ has coefficient 1/j! at every natural degree j, and subst composes it with the exponent in ℚ[[x]].",
+      "dependencies": "The target imports the Mathlib modules for the formal exponential and substitution. The pinned upstream source_iff uses the identical substitution expression at q = 5.",
+      "hypotheses": "The degree zero branch of a397345Exponent is zero for every f. The required zero constant term follows from the definition.",
+      "nonvacuity": "The zero constant term holds for every rational candidate and the fixed q = 5 sequence gives a solution, so the substitution and equation apply to a concrete series.",
+      "quantifiers": "For each function f : ℕ → ℚ the target builds an exponent and substitutes it into the same formal exponential series.",
+      "scope_and_credit": "The README spells out the formal reading of Hanna’s ordinary generating series identity. The power-series API supplies the algebraic operations used to express that reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The function type contains indices zero and one. The defining identity fixes these coefficients to one before the higher-degree terms enter.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "The first conjunct says there exists exactly one rational coefficient function satisfying the defining identity, as stated in the README.",
+      "definitions": "The predicate of the unique existential is IsA397345, so the witness must solve Hanna’s literal formal exponential equation.",
+      "dependencies": "The wrapper specializes source_iff to the nonzero integer 5 and applies function extensionality via funext to the pointwise equalities.",
+      "hypotheses": "Existence and uniqueness are asserted in the target. The witness type is the full rational sequence space with the defining equation as its predicate.",
+      "nonvacuity": "The fixed source_iff gives a solution by taking the integer sequence a 5 and casting it pointwise into ℚ. Its forward direction identifies every solution with that witness.",
+      "quantifiers": "ExistsUnique quantifies over the entire function type ℕ → ℚ. Equality of functions identifies all coefficients of the ordinary series.",
+      "scope_and_credit": "Hanna provides the implicit O.g.f. in NAME. The README records the existence and uniqueness obligation for the formalization, and TrureTuring supplies the coefficient correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cast identity includes degree zero and degree one. The fixed upstream sequence has a 5 0 = a 5 1 = 1, consistent with OEIS FORMULA (6).",
+      "clause": "integer-coefficients",
+      "conclusion": "Every coefficient of the rational solution is the image of an integer. The pointwise identities preserve the same sequence across the identity and parity clauses.",
+      "definitions": "The expression f n = (a n : ℚ) relates the rational coefficients of IsA397345 to the integer coefficients used for the parity statement.",
+      "dependencies": "The upstream a has codomain ℤ and source_iff at 5 identifies its cast with each rational solution, matching the witness type and equality in the frozen target.",
+      "hypotheses": "The implication assumes only IsA397345 f. Integrality is furnished by the existential witness, which also supplies the coefficients used in the equivalence.",
+      "nonvacuity": "The q = 5 solution from the first conjunct ensures the universally quantified implication applies. The fixed sequence a 5 provides the integer witness.",
+      "quantifiers": "For every solution f the target supplies one integer-valued function a with the required rational cast equality at every natural index.",
+      "scope_and_credit": "The integrality obligation is explicit in the README and captures the integer coefficients in Hanna’s OEIS entry. TrureTuring supplies the witness a 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the coefficient is one, and k = 0 gives n + 1 = 2 ^ 0. The universal statement also covers all positive n.",
+      "clause": "parity-equivalence",
+      "conclusion": "The Lean iff gives both implications in Hanna’s first comment, from oddness to a power of two and from a power of two to oddness.",
+      "definitions": "Odd is evaluated on the integer coefficient a n. A power of two is represented by n + 1 = 2 ^ k in ℕ with k : ℕ.",
+      "dependencies": "source_iff connects the coefficient sequence to the frozen equation. parity_q5 has precisely the displayed iff and can be used at every natural index.",
+      "hypotheses": "The integer witness is tied pointwise to an arbitrary rational solution of the defining identity. No positivity restriction is imposed on either natural index.",
+      "nonvacuity": "The defining equation has the concrete solution cast from a 5, and parity_q5 covers every index of that solution. At index zero both sides are witnessed.",
+      "quantifiers": "For each natural n the target uses an existential natural k on the right. The witness k may depend on n, and both ranges begin at zero.",
+      "scope_and_credit": "The first COMMENTS item is attributed to OEIS author Paul D. Hanna. TrureTuring supplies the formal proof at the fixed parity_q5 declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OEIS OFFSET begins at zero and FORMULA (6) gives the initial values. The degree one branch fixes the next coefficient to one as well.",
+      "clause": "zero-index-and-exponent",
+      "conclusion": "At n = 0, a(0) = 1 is odd and n + 1 = 1 = 2^0. This verifies the boundary convention specified in the frozen README.",
+      "definitions": "The constant coefficient of a397345Exponent is zero by its first branch. Degree zero of the formal exponential is one, so the identity fixes a(0) = 1.",
+      "dependencies": "The constant term of PowerSeries.exp after zero-constant substitution and the upstream a_zero identity agree. parity_q5 is quantified over all n : ℕ.",
+      "hypotheses": "The boundary values use the same formal power-series identity and integer cast witness as the rest of the target. No separate index condition is needed.",
+      "nonvacuity": "The upstream a 5 has value one at zero, giving an explicit odd coefficient whose right side is realized by the natural exponent zero.",
+      "quantifiers": "All natural indices include zero, and the natural exponent binder admits zero. The quantifier structure is explicit in Target.lean lines 18–20.",
+      "scope_and_credit": "The lower endpoint comes from Hanna’s OEIS OFFSET and initial data. The README gives the explicit mathematical convention that 1 is 2 to the zeroth power.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db57272df290e87c1c4794153beb6a8b1432e8a976e85497bb18ce204f5edf5f",
+  "repository": "lean4human/L4H-20261210-121915-4316-HannaA397345SquareWeightParity",
+  "reviewer_operation": "site-review-NmKSa-pPLM303tlnjl390_JT1dyJys0ujJ5dNeZZ8fQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target together encode Hanna’s entire first COMMENTS item, including both implications at every natural index and an existential natural exponent. The NAME equation, OFFSET, initial values and formal interpretation account for the coefficient function, its unique rational solution and the integer coefficients on which parity is evaluated. The second COMMENTS item concerns a separate normalized limit. The fixed upstream source_iff and parity_q5 address the defining identity and the parity equivalence respectively.",
+  "source_digest": "d27ae035a252a6b75da0ac6603974b18c5d697542086ca266cf4b3dfabc7d2f4",
+  "target_id": "proposition"
+}
